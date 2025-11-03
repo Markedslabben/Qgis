@@ -1,0 +1,51 @@
+================================================================================
+  QUICK START - QGIS SERVER TILKOBLING
+================================================================================
+
+NÅR DU STARTER MASKINEN:
+
+1. POWERSHELL (Windows - kjør først):
+   cd C:\users\klaus\klauspython\Qgis
+   .\auto-connect-server.ps1
+
+2. WSL (Ubuntu - kjør deretter):
+   ~/mount-w.sh
+
+FERDIG! Du har nå:
+  - Windows: W:\ drive tilgjengelig
+  - WSL: /mnt/w/ tilgjengelig
+
+================================================================================
+
+FEILSØKING:
+
+Problem: "WireGuard ikke funnet"
+→ Start WireGuard manuelt først
+
+Problem: "Kan ikke nå serveren"
+→ Sjekk at WireGuard VPN er aktiv (10.0.0.1)
+
+Problem: WSL mount henger
+→ Kjør: sudo umount /mnt/w && ~/mount-w.sh
+
+Problem: Passord ikke lagret
+→ Kjør: net use W: \\10.0.0.1\QGIS /user:klaus /persistent:yes
+
+================================================================================
+
+MANUELL TILKOBLING (hvis scripter ikke fungerer):
+
+Windows:
+  net use W: \\10.0.0.1\QGIS /user:klaus /persistent:yes
+
+WSL:
+  sudo mkdir -p /mnt/w
+  sudo mount -t drvfs W: /mnt/w
+
+================================================================================
+
+DOKUMENTASJON:
+  - Detaljert: C:\users\klaus\OPPSTART_PROSEDYRE.md
+  - Kartdata: C:\users\klaus\NEDLASTINGSLENKER.html
+
+================================================================================

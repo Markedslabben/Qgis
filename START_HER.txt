@@ -1,0 +1,71 @@
+================================================================================
+  SETUP AUTO-START FOR QGIS SERVER
+================================================================================
+
+KJØR DETTE EN GANG FOR Å SETTE OPP AUTOMATISK TILKOBLING:
+
+1. ÅPNE POWERSHELL SOM ADMINISTRATOR:
+   - Trykk Windows-tast
+   - Skriv: PowerShell
+   - HØYREKLIKK på "Windows PowerShell"
+   - Velg "Run as Administrator"
+
+2. NAVIGER TIL SCRIPT-MAPPEN:
+   cd C:\users\klaus\klauspython\Qgis
+
+3. KJØR SETUP-SCRIPTET:
+   .\setup-auto-start.ps1
+
+4. FØLG INSTRUKSJONENE PÅ SKJERMEN
+
+FERDIG! Neste gang du logger inn på Windows vil serveren kobles til automatisk.
+
+================================================================================
+
+ALTERNATIV - MANUELL OPPSETT:
+
+Hvis automatisk setup ikke fungerer, se:
+  C:\users\klaus\TASK_SCHEDULER_GUIDE.md
+
+For detaljert guide om Task Scheduler.
+
+================================================================================
+
+VERIFISER AT DET FUNGERER:
+
+1. Logg ut av Windows
+2. Logg inn igjen
+3. Vent 10-15 sekunder
+4. Sjekk at W: drive er tilgjengelig:
+
+   PowerShell: dir W:\
+   File Explorer: Åpne W:\
+
+================================================================================
+
+ADMINISTRERING:
+
+Deaktivere auto-start:
+  Disable-ScheduledTask -TaskName "Connect QGIS Server"
+
+Aktivere igjen:
+  Enable-ScheduledTask -TaskName "Connect QGIS Server"
+
+Slette tasken:
+  Unregister-ScheduledTask -TaskName "Connect QGIS Server" -Confirm:$false
+
+Sjekk status:
+  Get-ScheduledTask -TaskName "Connect QGIS Server"
+
+Sjekk log:
+  Get-Content C:\users\klaus\qgis-connect.log
+
+================================================================================
+
+DOKUMENTASJON:
+
+Quick Start: C:\users\klaus\QUICK_START_QGIS_SERVER.txt
+Full guide:  C:\users\klaus\OPPSTART_PROSEDYRE.md
+Task Setup:  C:\users\klaus\TASK_SCHEDULER_GUIDE.md
+
+================================================================================

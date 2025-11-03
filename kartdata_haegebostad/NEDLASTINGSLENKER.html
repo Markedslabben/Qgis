@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartdata nedlasting - Hægebostad kommune</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        .dataset {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .completed {
+            background-color: #2ecc71;
+            color: white;
+        }
+        .pending {
+            background-color: #f39c12;
+            color: white;
+        }
+        .download-btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px 10px 10px 0;
+            font-weight: bold;
+        }
+        .download-btn:hover {
+            background-color: #2980b9;
+        }
+        .info-box {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 15px 0;
+        }
+        .warning-box {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #f39c12;
+            margin: 15px 0;
+        }
+        code {
+            background-color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        ul {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <h1>📥 Kartdata nedlasting - Hægebostad kommune (4226)</h1>
+
+    <div class="info-box">
+        <strong>📍 Område:</strong> Hægebostad kommune (kommunenr. 4226)<br>
+        <strong>🗺️ Koordinatsystem:</strong> EPSG:25833 (ETRS89 / UTM zone 33N)<br>
+        <strong>📂 Lagringsplass:</strong> Lokal: <code>/home/klaus/klauspython/Qgis/kartdata_haegebostad/</code><br>
+        <strong>🖥️ Server:</strong> <code>W:\</code> eller <code>C:\QGIS\</code>
+    </div>
+
+    <!-- MATRIKKELEN -->
+    <div class="dataset">
+        <h2>✅ 1. Matrikkelen - Eiendomsgrenser</h2>
+        <span class="status completed">FULLFØRT</span>
+
+        <div class="info-box">
+            <strong>Fil:</strong> <code>matrikkelen_haegebostad.gml</code> (24.72 MB)<br>
+            <strong>Kilde:</strong> WFS fra Geonorge<br>
+            <strong>Status:</strong> Lastet ned og kopiert til server
+        </div>
+
+        <p><strong>Innhold:</strong> Alle eiendomsgrenser (teiger) med gårdsnummer, bruksnummer, bruksnavn</p>
+
+        <p><strong>Import til QGIS:</strong></p>
+        <ol>
+            <li>Layer → Add Layer → Add Vector Layer</li>
+            <li>Velg: <code>C:\QGIS\matrikkelen_haegebostad.gml</code></li>
+            <li>Klikk Add</li>
+        </ol>
+    </div>
+
+    <!-- AR5 -->
+    <div class="dataset">
+        <h2>⏳ 2. AR5 - Arealressurskart</h2>
+        <span class="status pending">MANUELL NEDLASTING</span>
+
+        <div class="warning-box">
+            <strong>⚠️ Viktig:</strong> AR5-data administreres av NIBIO og krever manuell nedlasting
+        </div>
+
+        <p><strong>Innhold:</strong> Arealtyper, skog, jordbruksområder (skala 1:5000)</p>
+
+        <h3>Metode 1: NIBIO Nedlastingsportal (Anbefalt)</h3>
+        <a href="https://kart8.nibio.no/nedlasting/dashboard" class="download-btn" target="_blank">
+            🔗 Åpne NIBIO Nedlasting
+        </a>
+
+        <p><strong>Fremgangsmåte:</strong></p>
+        <ol>
+            <li>Klikk på lenken over</li>
+            <li>Velg <strong>FKB-AR5</strong> fra kartlag-menyen</li>
+            <li>Zoom til Hægebostad eller søk etter kommune <code>4226</code></li>
+            <li>Tegn område eller velg hele kommunen</li>
+            <li>Velg format: <strong>GeoPackage (.gpkg)</strong> eller <strong>GML</strong></li>
+            <li>Velg projeksjon: <strong>EPSG:25833</strong></li>
+            <li>Klikk "Last ned"</li>
+            <li>Lagre som: <code>ar5_haegebostad.gpkg</code></li>
+        </ol>
+
+        <h3>Metode 2: Geonorge Portal</h3>
+        <a href="https://kartkatalog.geonorge.no/metadata/arealressurskart-fkb-ar5/243751e8-5803-4627-898c-d0ddabe82056" class="download-btn" target="_blank">
+            🔗 Åpne Geonorge FKB-AR5
+        </a>
+
+        <p><strong>Fremgangsmåte:</strong></p>
+        <ol>
+            <li>Klikk "Last ned" eller "Legg i handlekurv"</li>
+            <li>Velg område: <strong>Hægebostad kommune</strong></li>
+            <li>Format: <strong>GML 3.2.1</strong> eller <strong>FGDB</strong></li>
+            <li>Projeksjon: <strong>EPSG:25833</strong></li>
+        </ol>
+
+        <h3>Metode 3: WMS i QGIS (Kun visning)</h3>
+        <div class="info-box">
+            <strong>WMS URL:</strong> <code>https://wms.nibio.no/cgi-bin/ar5</code><br>
+            <strong>Lag:</strong> AR5<br>
+            <strong>⚠️ Merk:</strong> WMS gir kun kartbilder, ikke vektordata
+        </div>
+    </div>
+
+    <!-- LØSMASSER -->
+    <div class="dataset">
+        <h2>⏳ 3. NGU - Løsmassekart</h2>
+        <span class="status pending">MANUELL NEDLASTING</span>
+
+        <div class="warning-box">
+            <strong>⚠️ Viktig:</strong> NGU tilbyr primært WMS (kartbilder). Vektordata må lastes ned for hele fylket.
+        </div>
+
+        <p><strong>Innhold:</strong> Løsmasser (marin avsetning, morene, torv, berg i dagen, etc.)</p>
+
+        <h3>Metode 1: Geonorge - Last ned Agder fylke</h3>
+        <a href="https://kartkatalog.geonorge.no/search?text=l%C3%B8smasser%20NGU" class="download-btn" target="_blank">
+            🔗 Søk etter løsmasser på Geonorge
+        </a>
+
+        <p><strong>Fremgangsmåte:</strong></p>
+        <ol>
+            <li>Søk etter "løsmasser NGU" i kartkatalogen</li>
+            <li>Velg datasett for <strong>Agder fylke</strong></li>
+            <li>Last ned som <strong>GML</strong> eller <strong>GeoPackage</strong></li>
+            <li>Projeksjon: <strong>EPSG:25833</strong></li>
+            <li>I QGIS: Klipp ut kun Hægebostad-området (bruk Matrikkelen-grensen)</li>
+        </ol>
+
+        <h3>Metode 2: WMS i QGIS (Kun visning)</h3>
+        <div class="info-box">
+            <strong>WMS URL:</strong> <code>https://geo.ngu.no/mapserver/LosmasserWMS2</code><br>
+            <strong>Lag:</strong> Losmasse_flate<br>
+            <strong>⚠️ Merk:</strong> WMS gir kun kartbilder, ikke vektordata
+        </div>
+
+        <h3>Metode 3: NGU Nedlastingsside</h3>
+        <a href="https://www.ngu.no/emne/kartdata" class="download-btn" target="_blank">
+            🔗 NGU Kartdata
+        </a>
+    </div>
+
+    <!-- KULTURMINNER -->
+    <div class="dataset">
+        <h2>⏳ 4. Kulturminner</h2>
+        <span class="status pending">MANUELL NEDLASTING</span>
+
+        <p><strong>Innhold:</strong> Fredede kulturminner, SEFRAK-bygninger, automatisk fredede kulturminner</p>
+
+        <h3>Metode 1: Kulturminnesøk (Riksantikvaren)</h3>
+        <a href="https://www.kulturminnesok.no/" class="download-btn" target="_blank">
+            🔗 Åpne Kulturminnesøk
+        </a>
+
+        <p><strong>Fremgangsmåte:</strong></p>
+        <ol>
+            <li>Søk på <strong>Hægebostad</strong> i søkefeltet</li>
+            <li>Filtrer resultater etter behov</li>
+            <li>Eksporter som <strong>GeoJSON</strong> eller <strong>KML</strong></li>
+            <li>Importer til QGIS og konverter til EPSG:25833</li>
+        </ol>
+
+        <h3>Metode 2: Geonorge Portal</h3>
+        <a href="https://kartkatalog.geonorge.no/search?text=kulturminner" class="download-btn" target="_blank">
+            🔗 Søk kulturminner på Geonorge
+        </a>
+
+        <p><strong>Fremgangsmåte:</strong></p>
+        <ol>
+            <li>Søk etter "kulturminner" eller "SEFRAK"</li>
+            <li>Velg relevant datasett (f.eks. "Kulturminner - SEFRAK-bygninger")</li>
+            <li>Filtrer på kommune: <strong>Hægebostad (4226)</strong></li>
+            <li>Last ned som <strong>GML</strong> eller <strong>FGDB</strong></li>
+            <li>Projeksjon: <strong>EPSG:25833</strong></li>
+        </ol>
+
+        <h3>Metode 3: WMS i QGIS (Kun visning)</h3>
+        <div class="info-box">
+            <strong>WMS URL:</strong> <code>https://kart.ra.no/arcgis/services/Distribusjon/Kulturminner20180301/MapServer/WMSServer</code><br>
+            <strong>⚠️ Merk:</strong> WMS gir kun kartbilder, ikke vektordata
+        </div>
+    </div>
+
+    <!-- INSTRUKSJONER -->
+    <div class="dataset">
+        <h2>📖 Etter nedlasting</h2>
+
+        <h3>1. Kopier filer til server</h3>
+        <p>Bruk PowerShell eller WSL for å kopiere nedlastede filer til serveren:</p>
+
+        <div class="info-box">
+            <strong>PowerShell:</strong><br>
+            <code>Copy-Item "C:\Users\klaus\Downloads\ar5_haegebostad.gpkg" "W:\"</code><br>
+            <code>Copy-Item "C:\Users\klaus\Downloads\losmasser_agder.gpkg" "W:\"</code><br>
+            <code>Copy-Item "C:\Users\klaus\Downloads\kulturminner_haegebostad.gpkg" "W:\"</code>
+        </div>
+
+        <h3>2. Åpne i QGIS på server</h3>
+        <ol>
+            <li>Koble til server via Remote Desktop (10.0.0.1)</li>
+            <li>Åpne QGIS Desktop</li>
+            <li>Sett CRS til EPSG:25833</li>
+            <li>Legg til alle lag fra <code>C:\QGIS\</code></li>
+        </ol>
+
+        <h3>3. Filnavn på server</h3>
+        <ul>
+            <li><code>C:\QGIS\matrikkelen_haegebostad.gml</code> ✅</li>
+            <li><code>C:\QGIS\ar5_haegebostad.gpkg</code> ⏳</li>
+            <li><code>C:\QGIS\losmasser_haegebostad.gpkg</code> ⏳</li>
+            <li><code>C:\QGIS\kulturminner_haegebostad.gpkg</code> ⏳</li>
+        </ul>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="info-box" style="margin-top: 40px;">
+        <h3>📞 Support og hjelp</h3>
+        <strong>Geonorge:</strong> <a href="mailto:post@geonorge.no">post@geonorge.no</a><br>
+        <strong>NIBIO:</strong> <a href="mailto:gisdrift@nibio.no">gisdrift@nibio.no</a><br>
+        <strong>NGU:</strong> <a href="mailto:ngu@ngu.no">ngu@ngu.no</a><br>
+        <strong>Riksantikvaren:</strong> <a href="https://www.riksantikvaren.no/les-om/karttjenester/">Kart- og digitale tjenester</a>
+    </div>
+
+    <p style="text-align: center; color: #7f8c8d; margin-top: 40px;">
+        <em>Generert: 2025-11-03 | Via Claude Code</em>
+    </p>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Downloaded data files
+*.gml
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.zip
+*.7z
+*.rar
+
+# Large GIS data
+kartdata_haegebostad/*.gml
+kartdata_haegebostad/*.gpkg
+kartdata_haegebostad/*.shp
+
+# Keep JSON configuration files
+!*.json
+!kartdata_haegebostad/*.json
